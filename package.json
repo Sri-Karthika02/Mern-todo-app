@@ -1,0 +1,17 @@
+{
+  "name": "mern-auth-todo-app",
+  "version": "1.0.0",
+  "description": "Full Stack Todo Application with User Authentication",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client",
+    "build": "npm run build --prefix client",
+    "prestart": "npm run build",
+    "start": "npm start --prefix server",
+    "dev": "concurrently \"npm run build:watch --prefix client\" \"npm run dev --prefix server\"",
+    "server": "npm run dev --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
