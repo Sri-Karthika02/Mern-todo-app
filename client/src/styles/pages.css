@@ -213,93 +213,19 @@
 
 /* ── Home Page ── */
 .home-page {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.hero {
-  text-align: center;
-  padding: 2rem 1rem;
-}
-
-.hero h1 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.hero-subtitle {
-  font-size: 1.125rem;
-  color: var(--text-muted);
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
-.features-card h2,
-.cta-card h2,
-.tech-card h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: var(--text);
+.home-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
 }
 
-.features-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.features-list li {
-  padding-left: 1.5rem;
-  position: relative;
-  color: var(--text-muted);
-}
-
-.features-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: var(--success);
-  font-weight: 700;
-}
-
-.cta-card p {
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-}
-
-.cta-buttons {
-  display: flex;
+.home-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.tech-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.375rem 0.875rem;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: transform var(--transition);
-}
-
-.badge:hover {
-  transform: scale(1.05);
 }
 
 /* ── Dashboard ── */
@@ -481,21 +407,8 @@
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-  .hero h1 {
-    font-size: 1.75rem;
-  }
-
   .page-header h1 {
     font-size: 1.5rem;
-  }
-
-  .cta-buttons {
-    flex-direction: column;
-  }
-
-  .cta-buttons .btn {
-    width: 100%;
-    text-align: center;
   }
 
   .auth-card {

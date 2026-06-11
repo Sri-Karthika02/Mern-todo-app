@@ -6,8 +6,11 @@
   "scripts": {
     "install-all": "npm install && npm install --prefix server && npm install --prefix client",
     "build": "npm run build --prefix client",
-    "prestart": "npm run build",
+    "free-port": "node scripts/free-port.js 5000",
+    "free-ports": "node scripts/free-port.js 5000 && node scripts/free-port.js 3000",
+    "prestart": "npm run build && npm run free-ports",
     "start": "npm start --prefix server",
+    "predev": "npm run free-ports",
     "dev": "concurrently \"npm run build:watch --prefix client\" \"npm run dev --prefix server\"",
     "server": "npm run dev --prefix server"
   },

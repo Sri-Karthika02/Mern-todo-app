@@ -29,11 +29,20 @@ app.use('/api', (req, res) => {
   res.status(404).json({ message: 'API route not found' });
 });
 
-// Serve React static files
-app.use(express.static(clientBuildPath));
+// Serve React static files (hashed assets can be cached; HTML must not)
+app.use(
+  express.static(clientBuildPath, {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('index.html')) {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      }
+    },
+  })
+);
 
 // React Router fallback — send index.html for client-side routes
 app.get('*', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.sendFile(path.join(clientBuildPath, 'index.html'), (err) => {
     if (err) {
       res.status(500).json({
@@ -58,10 +67,16 @@ const server = app.listen(PORT, () => {
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     console.error(`\nPort ${PORT} is already in use.`);
-    console.error('Stop the other process or change PORT in server/.env\n');
-    console.error('Windows: netstat -ano | findstr :5000');
-    console.error('Then:    taskkill /PID <pid> /F\n');
+    console.error('Run: npm run free-port');
+    console.error('Or change PORT in server/.env\n');
     process.exit(1);
   }
   throw err;
 });
+
+const shutdown = () => {
+  server.close(() => process.exit(0));
+};
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
